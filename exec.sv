@@ -3546,7 +3546,6 @@ module exec(clk,
 	//allocation forwarding
 	t_mem_alloc_srcA_match = (
 				  (mem_rsp_dst_valid & (mem_rsp_dst_ptr == t_mem_uq.srcA)) |
-				  (t_mul_complete & (w_mul_prf_ptr == t_mem_uq.srcA)) |
 				  (r_start_int2 & t_wr_int_prf2 & (int_uop2.dst == t_mem_uq.srcA)) |
 				  (r_start_int & t_wr_int_prf & (int_uop.dst == t_mem_uq.srcA))
 				  );
@@ -3560,7 +3559,7 @@ module exec(clk,
 	     begin
 		t_mem_srcA_match[i] = (
 				       (mem_rsp_dst_valid & (mem_rsp_dst_ptr == r_mem_sched_uops[i].srcA)) |
-				       (t_mul_complete & (w_mul_prf_ptr == r_mem_sched_uops[i].srcA)) |
+				       (r_mul_complete & (r_mul_prf_ptr == r_mem_sched_uops[i].srcA)) |
 				       (r_div_complete & (r_div_prf_ptr == r_mem_sched_uops[i].srcA)) |
 				       (r_start_int2 & t_wr_int_prf2 & (int_uop2.dst == r_mem_sched_uops[i].srcA)) |			 
 				       (r_start_int & t_wr_int_prf & (int_uop.dst == r_mem_sched_uops[i].srcA))
