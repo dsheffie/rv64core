@@ -252,7 +252,8 @@ module exec(clk,
    wire			       w_alloc_uq, w_alloc_uq2,w_uq_swizzle;   
 
    logic		       t_pop_mem_uq,t_pop_mem_dq;
-   
+   wire			       w_srcB_is_zero, w_srcB_is_zero_2;
+      
    
    logic 	r_mem_ready, r_dq_ready;
    logic	r_paging_active;
@@ -2070,8 +2071,9 @@ module exec(clk,
       
    mwidth_add add3 (.A(int_uop.pc), .B(64'd4), .Y(w_pc4));
 
-   wire		       w_srcB_is_zero = (t_srcB == 64'd0);
-   wire		       w_srcB_is_zero_2 = (t_srcB_2 == 64'd0);   
+
+   assign	       w_srcB_is_zero = (t_srcB == 64'd0);
+   assign	       w_srcB_is_zero_2 = (t_srcB_2 == 64'd0);   
    
    wire		       w_signed_A_lt_B = $signed(t_srcA) < $signed(t_srcB);
    wire		       w_A_lt_B = t_srcA < t_srcB;

@@ -219,7 +219,19 @@ module nu_l1d(clk,
    
    logic [`LG_MRQ_ENTRIES:0] 		  r_n_inflight;   
    
-   
+   logic 		       n_port1_req_valid;
+   logic 		       n_port1_req_uc;
+   logic [(`PA_WIDTH-1):0]     n_port1_req_addr;
+   logic [L1D_CL_LEN_BITS-1:0] n_port1_req_store_data;
+   logic [4:0] 		       n_port1_req_opcode;
+   logic [`LG_MRQ_ENTRIES:0]   n_port1_req_tag;
+
+   logic 		       n_port2_req_valid;
+   logic 		       n_port2_req_uc;
+   logic [(`PA_WIDTH-1):0]     n_port2_req_addr;
+   logic [L1D_CL_LEN_BITS-1:0] n_port2_req_store_data;
+   logic [4:0] 		       n_port2_req_opcode;
+   logic [`LG_MRQ_ENTRIES:0]   n_port2_req_tag;
    
    //1st read port
    logic [`LG_L1D_NUM_SETS-1:0] 	  t_cache_idx, r_cache_idx, rr_cache_idx;
@@ -301,6 +313,10 @@ module nu_l1d(clk,
    
    logic 				  n_core_mem_rsp_valid, r_core_mem_rsp_valid;
    logic [63:0]				  r_cycle;
+
+   logic				  r_hit_busy_addr2, r_hit_busy_line2;
+   logic				  r_fwd_busy_addr2, r_pop_busy_addr2;
+   
    
    typedef struct packed {
       logic [(`PA_WIDTH-1):0] addr;
@@ -560,19 +576,6 @@ module nu_l1d(clk,
    logic [`LG_MRQ_ENTRIES:0]   r_mem_req_tag, n_mem_req_tag;
 
 
-   logic 		       n_port1_req_valid;
-   logic 		       n_port1_req_uc;
-   logic [(`PA_WIDTH-1):0]     n_port1_req_addr;
-   logic [L1D_CL_LEN_BITS-1:0] n_port1_req_store_data;
-   logic [4:0] 		       n_port1_req_opcode;
-   logic [`LG_MRQ_ENTRIES:0]   n_port1_req_tag;
-
-   logic 		       n_port2_req_valid;
-   logic 		       n_port2_req_uc;
-   logic [(`PA_WIDTH-1):0]     n_port2_req_addr;
-   logic [L1D_CL_LEN_BITS-1:0] n_port2_req_store_data;
-   logic [4:0] 		       n_port2_req_opcode;
-   logic [`LG_MRQ_ENTRIES:0]   n_port2_req_tag;
 
 
    logic [63:0] r_cache_accesses, r_cache_hits,
@@ -948,11 +951,11 @@ module nu_l1d(clk,
    wire [N_MQ_ENTRIES-1:0] w_addr_intersect;
    
    logic [N_MQ_ENTRIES-1:0] r_hit_busy_addrs2;
-   logic		    r_hit_busy_addr2, r_hit_busy_line2;
-
+   
+   
    wire [N_MQ_ENTRIES-1:0] w_unaligned_in_mq;
    logic 		   r_any_unaligned;
-   logic		   r_fwd_busy_addr2, r_pop_busy_addr2;
+
 
    
    generate

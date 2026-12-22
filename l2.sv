@@ -112,7 +112,7 @@ module l2(clk,
    
    assign mmu_rsp_valid = r_mmu_rsp_valid;
    assign mmu_rsp_data = r_mmu_rsp_data;
-   assign mem_mark_rsp_valid = r_mem_mark_rsp_valid;
+
    
    input logic	mem_mark_valid;
    input logic	       mem_mark_accessed;
@@ -122,7 +122,8 @@ module l2(clk,
    
    output logic [63:0] cache_hits;
    output logic [63:0] cache_accesses;
-   
+
+   assign mem_mark_rsp_valid = r_mem_mark_rsp_valid;   
    
    localparam LG_L2_LINES = `LG_L2_NUM_SETS-1;
    localparam L2_LINES = 1<<LG_L2_LINES;
